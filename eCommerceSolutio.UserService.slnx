@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../../../../../../../../microservice/eCommerceSolutio.UserService/eCommerce.API/eCommerce.API.csproj" />
+  <Project Path="../../../../../../../../microservice/eCommerceSolutio.UserService/eCommerce.Core/eCommerce.Core.csproj" />
+  <Project Path="../../../../../../../../microservice/eCommerceSolutio.UserService/eCommerce.Infrastructure/eCommerce.Infrastructure.csproj" />
+</Solution>
