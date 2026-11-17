@@ -49,8 +49,9 @@ namespace eCommerce.API.Controllers
             {
                 return Unauthorized(authenticationResponse);
             }
-
+            //returning the authentication response with the token and user details
             return Ok(authenticationResponse);
+
 
          }
     }
