@@ -1,30 +1,44 @@
-﻿using eCommerce.Core.DTO;
+﻿using Dapper;
+using eCommerce.Core.DTO;
 using eCommerce.Core.Entites;
 using eCommerce.Core.RepositoryContract;
+using eCommerce.Infrastructure.DbContext;
 using System;
 using System.Collections.Generic;
+using System.Data.Common;
+using System.Drawing;
 using System.Text;
 
 namespace eCommerce.Infrastructure.Repositories;
 
 internal class UsersRepository : IUsersRepository
 {
+    private readonly DapperDbContext _dbContext;
+
+    public UsersRepository(DapperDbContext dbContext)
+    {
+        _dbContext = dbContext;
+    }
     public async Task<ApplicationUser?> AddUser(ApplicationUser user)
     {
         user.UserID= Guid.NewGuid();
-        return user;
+        string query = "INSERT INTO public. \"Users\"(\"UserID\", \"Email\", \"Password\", \"PersonName\", \"Gender\") " +
+            "VALUES (@UserID, @Email, @Password, @PersonName, @Gender)";
+        int rowCountAffected = await _dbContext.DbConnection.ExecuteAsync(query, user);
+        
+        if(rowCountAffected > 0)
+            return user;
+        return null;
     }
 
     public async Task<ApplicationUser> GetUserByEmailAndPassword(string? email, string? password)
     {
-        return new ApplicationUser()
-        {
-            UserID = Guid.NewGuid(),
-            Email = email,
-            Password = password,
-            PersonName = "Person name",
-            Gender = GenderOptions.Male.ToString()
-        };
+        string query = "SELECT * FROM public.\"Users\" WHERE \"Email\" = @Email AND \"Password\" = @Password";
+
+        var parameters = new { Email = email, Password = password };
+        ApplicationUser user = await _dbContext.DbConnection.QueryFirstOrDefaultAsync<ApplicationUser>(query, parameters) ;
+
+        return user;
     }
 }
 

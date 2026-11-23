@@ -1,4 +1,5 @@
 ﻿using eCommerce.Core.RepositoryContract;
+using eCommerce.Infrastructure.DbContext;
 using eCommerce.Infrastructure.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -17,6 +18,7 @@ namespace eCommerce.Infrastructure
         public static IServiceCollection AddInfrastructure(this IServiceCollection services) 
         {
             services.AddSingleton<IUsersRepository, UsersRepository>();
+            services.AddTransient<DapperDbContext>();
             return services;
         }
     }

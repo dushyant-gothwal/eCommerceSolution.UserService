@@ -1,6 +1,4 @@
-﻿
-
-using eCommerce.Core.Entites;
+﻿using eCommerce.Core.Entites;
 
 namespace eCommerce.Core.RepositoryContract;
 
