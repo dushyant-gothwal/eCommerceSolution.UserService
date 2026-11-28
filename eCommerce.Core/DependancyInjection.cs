@@ -22,6 +22,7 @@ namespace eCommerce.Core
         {
             services.AddTransient<IUsersService, UsersService>();
             services.AddValidatorsFromAssemblyContaining<LoginRequest>();
+            services.AddValidatorsFromAssemblyContaining<RegisterRequest>();
             return services;
             
 

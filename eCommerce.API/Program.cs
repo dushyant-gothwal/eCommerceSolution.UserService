@@ -25,7 +25,19 @@ builder.Services.AddAutoMapper(cfg =>
 
 //Fluent Validation
 
-object value = builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddFluentValidationAutoValidation();
+
+builder.Services.AddEndpointsApiExplorer();
+
+builder.Services.AddSwaggerGen();
+
+builder.Services.AddCors(option =>
+{
+    option.AddDefaultPolicy(builder =>
+    {
+        builder.WithOrigins("http://localhost:4200").AllowAnyMethod().AllowAnyHeader();
+    });
+});
 // build the web appliction
 var app = builder.Build();
 
@@ -34,6 +46,9 @@ app.UseExceptionHandlingMiddleware();
 
 //Routing 
 app.UseRouting();
+app.UseSwagger();
+app.UseSwaggerUI();
+app.UseCors();
 
 //Auth
 app.UseAuthentication();

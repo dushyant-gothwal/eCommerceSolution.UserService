@@ -36,7 +36,7 @@ internal class UsersRepository : IUsersRepository
         string query = "SELECT * FROM public.\"Users\" WHERE \"Email\" = @Email AND \"Password\" = @Password";
 
         var parameters = new { Email = email, Password = password };
-        ApplicationUser user = await _dbContext.DbConnection.QueryFirstOrDefaultAsync<ApplicationUser>(query, parameters) ;
+        ApplicationUser? user = await _dbContext.DbConnection.QueryFirstOrDefaultAsync<ApplicationUser>(query, parameters) ;
 
         return user;
     }
