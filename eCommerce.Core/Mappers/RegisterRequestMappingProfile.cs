@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using eCommerce.Core.DTO;
-using eCommerce.Core.Entites;
+using eCommerce.Core.Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;

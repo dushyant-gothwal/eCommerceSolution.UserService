@@ -1,6 +1,6 @@
 ﻿using Dapper;
 using eCommerce.Core.DTO;
-using eCommerce.Core.Entites;
+using eCommerce.Core.Entities;
 using eCommerce.Core.RepositoryContract;
 using eCommerce.Infrastructure.DbContext;
 using System;
@@ -39,6 +39,15 @@ internal class UsersRepository : IUsersRepository
         ApplicationUser? user = await _dbContext.DbConnection.QueryFirstOrDefaultAsync<ApplicationUser>(query, parameters) ;
 
         return user;
+    }
+
+    public async Task<ApplicationUser?> GetUserByUserID(Guid? userID)
+    {
+        var query = "SELECT * FROM public.\"Users\" WHERE \"UserID\" = @UserID";
+        var parameters = new { UserID = userID };
+
+        using var connection = _dbContext.DbConnection;
+        return await connection.QueryFirstOrDefaultAsync<ApplicationUser>(query, parameters);
     }
 }
 

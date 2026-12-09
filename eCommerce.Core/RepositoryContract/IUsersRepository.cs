@@ -1,4 +1,4 @@
-﻿using eCommerce.Core.Entites;
+﻿using eCommerce.Core.Entities;
 
 namespace eCommerce.Core.RepositoryContract;
 
@@ -11,7 +11,13 @@ namespace eCommerce.Core.RepositoryContract;
     /// <returns></returns>
        Task<ApplicationUser> AddUser(ApplicationUser user);
 
-       Task<ApplicationUser> GetUserByEmailAndPassword(string? email, string? password); 
-     
-    }
+       Task<ApplicationUser> GetUserByEmailAndPassword(string? email, string? password);
+
+    /// <summary>
+    /// Returns the users data based on the given user ID
+    /// </summary>
+    /// <param name="userID">User ID to search</param>
+    /// <returns>ApplicationUser object that matches with given UserID</returns>
+    Task<ApplicationUser?> GetUserByUserID(Guid? userID);
+}
 

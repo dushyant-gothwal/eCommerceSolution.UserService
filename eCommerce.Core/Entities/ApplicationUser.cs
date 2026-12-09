@@ -1,5 +1,5 @@
 ﻿
-namespace eCommerce.Core.Entites;
+namespace eCommerce.Core.Entities;
 
     public class ApplicationUser
     {

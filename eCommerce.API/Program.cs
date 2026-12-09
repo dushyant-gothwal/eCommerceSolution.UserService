@@ -21,6 +21,7 @@ builder.Services.AddAutoMapper(cfg =>
 {
     cfg.AddProfile<ApplicationUserMappingProfile>();
     cfg.AddProfile<RegisterRequestMappingProfile>();
+    cfg.AddProfile<ApplicationUserToUserDTOMappingProfile>();
 });
 
 //Fluent Validation
