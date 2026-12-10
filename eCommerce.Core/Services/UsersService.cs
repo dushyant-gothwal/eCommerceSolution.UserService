@@ -1,5 +1,6 @@
-﻿using eCommerce.Core.DTO;
-using eCommerce.Core.Entites;
+﻿using AutoMapper;
+using eCommerce.Core.DTO;
+using eCommerce.Core.Entities;
 using eCommerce.Core.RepositoryContract;
 using eCommerce.Core.ServiceContracts;
 using System;
@@ -11,23 +12,31 @@ namespace eCommerce.Core.Services
     internal class UsersService : IUsersService
     {
         private readonly IUsersRepository _userRepository;
+        private readonly IMapper _mapper;
 
-        public UsersService(IUsersRepository userRepository)
+        public UsersService(IUsersRepository userRepository, IMapper mapper)
         {
 
             _userRepository = userRepository;
+            _mapper = mapper;
+        }
+
+
+        public async Task<UserDTO> GetUserByUserID(Guid userID)
+        {
+            ApplicationUser? user = await _userRepository.GetUserByUserID(userID);
+            return _mapper.Map<UserDTO>(user);
         }
         public async Task<AuthenticationResponse?> Login(LoginRequest loginRequest)
         {
             ApplicationUser? user = await _userRepository.GetUserByEmailAndPassword(loginRequest.Email, loginRequest.Password);
             //throw new NotImplementedException();
             if (user == null)
-            { 
-            return null;
+            {
+                return null;
             }
-            return new AuthenticationResponse(user.UserID, user.Email, user.PersonName,
-                user.Gender, "token", Success: true);
 
+            return _mapper.Map<AuthenticationResponse>(user) with { Success = true, Token = "token" };
 
         }
 
@@ -45,13 +54,9 @@ namespace eCommerce.Core.Services
             {
                 return null;
             }
-            return new AuthenticationResponse
-                (
-                 registerUser.UserID,
-                 registerUser.Email,
-                 registerUser.PersonName,
-                 registerUser.Gender, "token", Success:
-                true);
+
+            return _mapper.Map<AuthenticationResponse>(user) with { Success = true, Token = "token" };
+
         }
     }
 }
